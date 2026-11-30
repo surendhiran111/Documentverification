@@ -1,0 +1,163 @@
+{
+  "dataset_size": 12,
+  "ocr_field_accuracy": 1.0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1_score": 1.0,
+  "false_positive_rate": 0.0,
+  "false_negative_rate": 0.0,
+  "duplicate_detection_accuracy": 1.0,
+  "confusion_matrix": {
+    "VERIFIED": {
+      "VERIFIED": 6,
+      "SUSPICIOUS": 0,
+      "NOT_VERIFIED": 0,
+      "MANUAL_REVIEW_REQUIRED": 0
+    },
+    "SUSPICIOUS": {
+      "VERIFIED": 0,
+      "SUSPICIOUS": 5,
+      "NOT_VERIFIED": 0,
+      "MANUAL_REVIEW_REQUIRED": 0
+    },
+    "NOT_VERIFIED": {
+      "VERIFIED": 0,
+      "SUSPICIOUS": 0,
+      "NOT_VERIFIED": 1,
+      "MANUAL_REVIEW_REQUIRED": 0
+    },
+    "MANUAL_REVIEW_REQUIRED": {
+      "VERIFIED": 0,
+      "SUSPICIOUS": 0,
+      "NOT_VERIFIED": 0,
+      "MANUAL_REVIEW_REQUIRED": 0
+    }
+  },
+  "samples": [
+    {
+      "filename": "genuine_nith_rohan.pdf",
+      "scenario": "genuine",
+      "expected": "VERIFIED",
+      "predicted": "VERIFIED",
+      "ocr_score": 0.99,
+      "match_score": 1.0,
+      "anomaly_score": 0.2595,
+      "duplicates_found": 19
+    },
+    {
+      "filename": "genuine_nith_ananya.png",
+      "scenario": "genuine",
+      "expected": "VERIFIED",
+      "predicted": "VERIFIED",
+      "ocr_score": 0.8038,
+      "match_score": 1.0,
+      "anomaly_score": 0.1494,
+      "duplicates_found": 5
+    },
+    {
+      "filename": "genuine_aies_siddharth.pdf",
+      "scenario": "genuine",
+      "expected": "VERIFIED",
+      "predicted": "VERIFIED",
+      "ocr_score": 0.99,
+      "match_score": 1.0,
+      "anomaly_score": 0.2864,
+      "duplicates_found": 20
+    },
+    {
+      "filename": "genuine_csa_priya.pdf",
+      "scenario": "genuine",
+      "expected": "VERIFIED",
+      "predicted": "VERIFIED",
+      "ocr_score": 0.99,
+      "match_score": 1.0,
+      "anomaly_score": 0.3033,
+      "duplicates_found": 21
+    },
+    {
+      "filename": "wrong_name.pdf",
+      "scenario": "incorrect_name",
+      "expected": "SUSPICIOUS",
+      "predicted": "SUSPICIOUS",
+      "ocr_score": 0.99,
+      "match_score": 0.35,
+      "anomaly_score": 0.2597,
+      "duplicates_found": 22
+    },
+    {
+      "filename": "modified_date.pdf",
+      "scenario": "modified_date",
+      "expected": "SUSPICIOUS",
+      "predicted": "SUSPICIOUS",
+      "ocr_score": 0.99,
+      "match_score": 0.8333,
+      "anomaly_score": 0.2594,
+      "duplicates_found": 23
+    },
+    {
+      "filename": "altered_id.pdf",
+      "scenario": "altered_certificate_id",
+      "expected": "SUSPICIOUS",
+      "predicted": "SUSPICIOUS",
+      "ocr_score": 0.99,
+      "match_score": 0.35,
+      "anomaly_score": 0.2607,
+      "duplicates_found": 24
+    },
+    {
+      "filename": "tampered_ela_patch.jpg",
+      "scenario": "suspicious_image_edit",
+      "expected": "SUSPICIOUS",
+      "predicted": "SUSPICIOUS",
+      "ocr_score": 0.8246,
+      "match_score": 0.0,
+      "anomaly_score": 0.5135,
+      "duplicates_found": 6
+    },
+    {
+      "filename": "invalid_qr_ssrf.pdf",
+      "scenario": "invalid_qr",
+      "expected": "SUSPICIOUS",
+      "predicted": "SUSPICIOUS",
+      "ocr_score": 0.99,
+      "match_score": 1.0,
+      "anomaly_score": 0.2843,
+      "duplicates_found": 25
+    },
+    {
+      "filename": "unregistered_cert.pdf",
+      "scenario": "unregistered",
+      "expected": "NOT_VERIFIED",
+      "predicted": "NOT_VERIFIED",
+      "ocr_score": 0.99,
+      "match_score": 0.0,
+      "anomaly_score": 0.3206,
+      "duplicates_found": 26
+    },
+    {
+      "filename": "low_quality_scan.jpg",
+      "scenario": "low_quality_scan",
+      "expected": "VERIFIED",
+      "predicted": "VERIFIED",
+      "ocr_score": 0.7468,
+      "match_score": 1.0,
+      "anomaly_score": 0.0921,
+      "duplicates_found": 7
+    },
+    {
+      "filename": "duplicate_nith_rohan.pdf",
+      "scenario": "duplicate_exact",
+      "expected": "VERIFIED",
+      "predicted": "VERIFIED",
+      "ocr_score": 0.99,
+      "match_score": 1.0,
+      "anomaly_score": 0.2595,
+      "duplicates_found": 27
+    }
+  ],
+  "limitations": [
+    "Evaluated on 12 controlled synthetic documents covering 9 test scenarios; real-world camera photos with perspective warp or ornate fonts may reduce EasyOCR accuracy.",
+    "Visual anomaly indicators (ELA, noise CoV, IsolationForest) depend on re-compression history; re-saved genuine scans can elevate anomaly scores without forgery.",
+    "Authoritative verification is bounded to institutions and records registered in the database or connected APIs."
+  ]
+}

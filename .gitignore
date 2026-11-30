@@ -1,0 +1,23 @@
+# Python / Virtualenv
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+.vite/
+
+# Local Runtime Storage & Secrets
+.env
+backend/storage/*.db
+backend/storage/uploads/
+backend/storage/forensics/
+backend/storage/reports/
+backend/storage/test_dataset/
+
+# OS & Logs
+.DS_Store
+*.log
